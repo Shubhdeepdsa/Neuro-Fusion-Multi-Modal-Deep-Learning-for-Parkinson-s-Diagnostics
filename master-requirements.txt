@@ -1,0 +1,33 @@
+# Use the PyTorch CUDA 12.6 repository
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# --- Core Data Science & Math ---
+numpy
+pandas
+scipy
+
+# --- File Formats (Excel & Parquet) ---
+openpyxl
+pyarrow
+fastparquet
+
+# --- Machine Learning & Deep Learning ---
+scikit-learn
+torch
+
+
+# --- Visualization ---
+matplotlib
+seaborn
+plotly
+
+# --- Jupyter & Export Tools ---
+ipykernel
+nbconvert
+ipywidgets
+pandas-gbq
+
+# --- Research Utilities ---
+tqdm
+pyyaml    # for config.yaml loading
+joblib    # for saving scikit-learn scalers

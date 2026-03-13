@@ -1,0 +1,8 @@
+Model Architecture,Params (M),GFLOPs,Inference (ms)
+AlexNet (Classic),61.1,1.428,2.05
+ResNet-50 (Standard),25.56,8.267,5.44
+DenseNet-121,7.98,5.794,15.57
+Inception-v3,27.16,11.498,9.91
+ViT-B/16 (Transformer),86.57,22.573,12.48
+MobileNet-V2 (Light),3.5,0.655,4.61
+Proposed FusionNet (Ours),6.97,0.93,10.37

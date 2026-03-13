@@ -1,0 +1,6 @@
+Model,Params (M),GFLOPs,Inference (ms)
+VGG-16 (Heavyweight),138.36,30.941,10.09
+ResNet-50 (Standard),25.56,8.267,4.87
+MobileNet-V2 (Lightweight),3.5,0.655,5.19
+EfficientNet-B0 (Our Backbone),5.29,0.83,8.34
+Proposed FusionNet (Ours),6.97,0.93,10.37

@@ -1,0 +1,14 @@
+==================================================
+📋 CLINICAL CLASSIFICATION REPORT
+==================================================
+              precision    recall  f1-score   support
+
+     Healthy       0.89      1.00      0.94         8
+ Parkinson's       1.00      0.86      0.92         7
+
+    accuracy                           0.93        15
+   macro avg       0.94      0.93      0.93        15
+weighted avg       0.94      0.93      0.93        15
+
+ROC AUC Score: 0.9464
+==================================================

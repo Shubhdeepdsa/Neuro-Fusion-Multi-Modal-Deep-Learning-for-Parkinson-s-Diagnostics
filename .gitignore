@@ -1,0 +1,5 @@
+.park-mod-1-venv/
+__pycache__/
+best_parkinsons_fusion_model.pth
+datasets/
+test/

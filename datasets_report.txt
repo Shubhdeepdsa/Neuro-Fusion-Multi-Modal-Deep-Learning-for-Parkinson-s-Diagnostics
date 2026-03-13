@@ -1,0 +1,205 @@
+DATASETS OVERVIEW REPORT
+==========================
+Dataset File: datasets\parkinsons\parkinsons.data
+Total Rows: 195
+Total Columns: 24
+Column Names and Data Types:
+  - name: object
+  - MDVP:Fo(Hz): float64
+  - MDVP:Fhi(Hz): float64
+  - MDVP:Flo(Hz): float64
+  - MDVP:Jitter(%): float64
+  - MDVP:Jitter(Abs): float64
+  - MDVP:RAP: float64
+  - MDVP:PPQ: float64
+  - Jitter:DDP: float64
+  - MDVP:Shimmer: float64
+  - MDVP:Shimmer(dB): float64
+  - Shimmer:APQ3: float64
+  - Shimmer:APQ5: float64
+  - MDVP:APQ: float64
+  - Shimmer:DDA: float64
+  - NHR: float64
+  - HNR: float64
+  - status: int64
+  - RPDE: float64
+  - DFA: float64
+  - spread1: float64
+  - spread2: float64
+  - D2: float64
+  - PPE: float64
+
+Sample Row:
+  name: phon_R01_S01_1
+  MDVP:Fo(Hz): 119.992
+  MDVP:Fhi(Hz): 157.302
+  MDVP:Flo(Hz): 74.997
+  MDVP:Jitter(%): 0.00784
+  MDVP:Jitter(Abs): 7e-05
+  MDVP:RAP: 0.0037
+  MDVP:PPQ: 0.00554
+  Jitter:DDP: 0.01109
+  MDVP:Shimmer: 0.04374
+  MDVP:Shimmer(dB): 0.426
+  Shimmer:APQ3: 0.02182
+  Shimmer:APQ5: 0.0313
+  MDVP:APQ: 0.02971
+  Shimmer:DDA: 0.06545
+  NHR: 0.02211
+  HNR: 21.033
+  status: 1
+  RPDE: 0.414783
+  DFA: 0.815285
+  spread1: -4.813031
+  spread2: 0.266482
+  D2: 2.301442
+  PPE: 0.284654
+------------------------------------------------------------
+
+Dataset File: datasets\parkinsons\telemonitoring\parkinsons_updrs.data
+Total Rows: 5875
+Total Columns: 22
+Column Names and Data Types:
+  - subject#: int64
+  - age: int64
+  - sex: int64
+  - test_time: float64
+  - motor_UPDRS: float64
+  - total_UPDRS: float64
+  - Jitter(%): float64
+  - Jitter(Abs): float64
+  - Jitter:RAP: float64
+  - Jitter:PPQ5: float64
+  - Jitter:DDP: float64
+  - Shimmer: float64
+  - Shimmer(dB): float64
+  - Shimmer:APQ3: float64
+  - Shimmer:APQ5: float64
+  - Shimmer:APQ11: float64
+  - Shimmer:DDA: float64
+  - NHR: float64
+  - HNR: float64
+  - RPDE: float64
+  - DFA: float64
+  - PPE: float64
+
+Sample Row:
+  subject#: 1.0
+  age: 72.0
+  sex: 0.0
+  test_time: 5.6431
+  motor_UPDRS: 28.199
+  total_UPDRS: 34.398
+  Jitter(%): 0.00662
+  Jitter(Abs): 3.38e-05
+  Jitter:RAP: 0.00401
+  Jitter:PPQ5: 0.00317
+  Jitter:DDP: 0.01204
+  Shimmer: 0.02565
+  Shimmer(dB): 0.23
+  Shimmer:APQ3: 0.01438
+  Shimmer:APQ5: 0.01309
+  Shimmer:APQ11: 0.01662
+  Shimmer:DDA: 0.04314
+  NHR: 0.01429
+  HNR: 21.64
+  RPDE: 0.41888
+  DFA: 0.54842
+  PPE: 0.16006
+------------------------------------------------------------
+
+Dataset File: datasets\Voice Samples for Patients with Parkinson’s Disease and Healthy Controls\Demographics_age_sex.xlsx
+Total Rows: 81
+Total Columns: 4
+Column Names and Data Types:
+  - Sample ID: object
+  - Label: object
+  - Age: float64
+  - Sex: object
+
+Sample Row:
+  Sample ID: AH_064F_7AB034C9-72E4-438B-A9B3-AD7FDA1596C5
+  Label: HC
+  Age: 69.0
+  Sex: M
+------------------------------------------------------------
+
+Dataset File: datasets\Voice Samples for Patients with Parkinson’s Disease and Healthy Controls\details.txt
+Total Rows: 0
+Total Columns: 3
+Column Names and Data Types:
+  - The Dempgraphics file contains: Sample ID: object
+  -  participant age: object
+  -  sex and label - HC (Healthy Control) or PwPD (Patient with Parkinson's Disease). The Sample ID is a key that links to the voice recording files PD_AH.zip and HC_AH.zip.: object
+
+Sample Row:
+  [No data rows found]
+------------------------------------------------------------
+
+
+NON-TABULAR DATASET FOLDERS SUMMARY (Images/Audio)
+===================================================
+Folder: datasets\Unesp Parkinsons\HealthyCircle\Circle
+  -> Contains 35 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\HealthyCircle\__MACOSX\Circle
+  -> Contains 35 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\HealthyMeander\HealthyMeander
+  -> Contains 140 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\HealthyMeander\__MACOSX\HealthyMeander
+  -> Contains 140 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\HealthySpiral\HealthySpiral
+  -> Contains 140 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\HealthySpiral\__MACOSX\HealthySpiral
+  -> Contains 140 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\PatientCircle\Circle
+  -> Contains 31 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\PatientCircle\__MACOSX\Circle
+  -> Contains 31 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\PatientMeander\PatientMeander
+  -> Contains 124 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\PatientMeander\__MACOSX\PatientMeander
+  -> Contains 124 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\PatientSpiral\PatientSpiral
+  -> Contains 124 media files (images/audio)
+Folder: datasets\Unesp Parkinsons\PatientSpiral\__MACOSX\PatientSpiral
+  -> Contains 124 media files (images/audio)
+Folder: datasets\Voice Samples for Patients with Parkinson’s Disease and Healthy Controls\HC_AH\HC_AH
+  -> Contains 41 media files (images/audio)
+Folder: datasets\Voice Samples for Patients with Parkinson’s Disease and Healthy Controls\PD_AH\PD_AH
+  -> Contains 40 media files (images/audio)
+Folder: datasets\gait-in-parkinsons-disease-1.0.0\gait-in-parkinsons-disease-1.0.0
+  -> Contains 1 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\spiral\testing\healthy
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\spiral\testing\parkinson
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\spiral\training\healthy
+  -> Contains 36 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\spiral\training\parkinson
+  -> Contains 36 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\wave\testing\healthy
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\wave\testing\parkinson
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\wave\training\healthy
+  -> Contains 36 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\drawings\wave\training\parkinson
+  -> Contains 36 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\spiral\testing\healthy
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\spiral\testing\parkinson
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\spiral\training\healthy
+  -> Contains 36 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\spiral\training\parkinson
+  -> Contains 36 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\wave\testing\healthy
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\wave\testing\parkinson
+  -> Contains 15 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\wave\training\healthy
+  -> Contains 36 media files (images/audio)
+Folder: datasets\kaggle_hand_drawing\wave\training\parkinson
+  -> Contains 36 media files (images/audio)
+
+End of Report.

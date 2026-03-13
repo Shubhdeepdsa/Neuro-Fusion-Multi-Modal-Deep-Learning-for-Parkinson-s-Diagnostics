@@ -1,0 +1,302 @@
+# ============================================================================
+# Parkinson's Disease Multi-Modal Dataset Configuration
+# ============================================================================
+# Central configuration for all datasets used in EDA and modeling pipelines.
+# All paths are relative to the project root (mod-1/).
+# ============================================================================
+
+project:
+  name: "Parkinson's Disease Multi-Modal Analysis"
+  description: >
+    A comprehensive analysis pipeline for Parkinson's Disease detection
+    and progression monitoring using voice, handwriting, and telemonitoring data.
+  version: "1.0.0"
+  root_dir: "."
+
+# ============================================================================
+# DATASETS
+# ============================================================================
+datasets:
+
+  # --------------------------------------------------------------------------
+  # 1. UCI Parkinsons Voice Dataset
+  # --------------------------------------------------------------------------
+  uci_parkinsons_voice:
+    name: "Oxford Parkinson's Disease Detection Dataset"
+    description: >
+      Biomedical voice measurements from 31 people (23 with PD).
+      Each row is a voice recording with 22 acoustic features.
+    type: "tabular"
+    task: "classification"
+    base_path: "datasets/parkinsons"
+    files:
+      data: "parkinsons.data"
+      metadata: "parkinsons.names"
+    format: "csv"
+    delimiter: ","
+    header: true
+    num_instances: 195
+    num_features: 23
+    target_column: "status"
+    target_mapping:
+      0: "healthy"
+      1: "parkinsons"
+    feature_groups:
+      frequency:
+        - "MDVP:Fo(Hz)"
+        - "MDVP:Fhi(Hz)"
+        - "MDVP:Flo(Hz)"
+      jitter:
+        - "MDVP:Jitter(%)"
+        - "MDVP:Jitter(Abs)"
+        - "MDVP:RAP"
+        - "MDVP:PPQ"
+        - "Jitter:DDP"
+      shimmer:
+        - "MDVP:Shimmer"
+        - "MDVP:Shimmer(dB)"
+        - "Shimmer:APQ3"
+        - "Shimmer:APQ5"
+        - "MDVP:APQ"
+        - "Shimmer:DDA"
+      harmonic_noise:
+        - "NHR"
+        - "HNR"
+      nonlinear:
+        - "RPDE"
+        - "D2"
+        - "DFA"
+        - "spread1"
+        - "spread2"
+        - "PPE"
+    id_column: "name"
+    citation: >
+      Little MA, McSharry PE, Roberts SJ, Costello DAE, Moroz IM.
+      Exploiting Nonlinear Recurrence and Fractal Scaling Properties
+      for Voice Disorder Detection. BioMedical Engineering OnLine 2007, 6:23.
+
+  # --------------------------------------------------------------------------
+  # 2. Parkinson's Telemonitoring (UPDRS)
+  # --------------------------------------------------------------------------
+  telemonitoring_updrs:
+    name: "Parkinson's Telemonitoring Dataset"
+    description: >
+      Biomedical voice measurements from 42 people with early-stage PD
+      recruited to a six-month telemonitoring trial. ~200 recordings per patient.
+    type: "tabular"
+    task: "regression"
+    base_path: "datasets/parkinsons/telemonitoring"
+    files:
+      data: "parkinsons_updrs.data"
+      metadata: "parkinsons_updrs.names"
+    format: "csv"
+    delimiter: ","
+    header: true
+    num_instances: 5875
+    num_features: 22
+    target_columns:
+      - "motor_UPDRS"
+      - "total_UPDRS"
+    demographic_columns:
+      - "subject#"
+      - "age"
+      - "sex"
+      - "test_time"
+    sex_mapping:
+      0: "male"
+      1: "female"
+    voice_features:
+      jitter:
+        - "Jitter(%)"
+        - "Jitter(Abs)"
+        - "Jitter:RAP"
+        - "Jitter:PPQ5"
+        - "Jitter:DDP"
+      shimmer:
+        - "Shimmer"
+        - "Shimmer(dB)"
+        - "Shimmer:APQ3"
+        - "Shimmer:APQ5"
+        - "Shimmer:APQ11"
+        - "Shimmer:DDA"
+      other:
+        - "NHR"
+        - "HNR"
+        - "RPDE"
+        - "DFA"
+        - "PPE"
+    citation: >
+      Tsanas A, Little MA, McSharry PE, Ramig LO (2009).
+      Accurate telemonitoring of Parkinson's disease progression
+      by non-invasive speech tests. IEEE Trans Biomed Eng.
+
+  # --------------------------------------------------------------------------
+  # 3. Kaggle Hand Drawing Dataset
+  # --------------------------------------------------------------------------
+  kaggle_hand_drawing:
+    name: "Kaggle Parkinson's Hand Drawing Dataset"
+    description: >
+      Hand-drawn spiral and wave images from healthy controls and
+      Parkinson's patients. Organized into training/testing splits.
+    type: "image"
+    task: "classification"
+    base_path: "datasets/kaggle_hand_drawing"
+    image_format: "png"
+    categories:
+      spiral:
+        training:
+          healthy: "drawings/spiral/training/healthy"
+          parkinson: "drawings/spiral/training/parkinson"
+        testing:
+          healthy: "drawings/spiral/testing/healthy"
+          parkinson: "drawings/spiral/testing/parkinson"
+      wave:
+        training:
+          healthy: "drawings/wave/training/healthy"
+          parkinson: "drawings/wave/training/parkinson"
+        testing:
+          healthy: "drawings/wave/testing/healthy"
+          parkinson: "drawings/wave/testing/parkinson"
+    # Alternate top-level structure (also present)
+    alternate_structure:
+      spiral:
+        training: "spiral/training"
+        testing: "spiral/testing"
+      wave:
+        training: "wave/training"
+        testing: "wave/testing"
+    labels:
+      - "healthy"
+      - "parkinson"
+
+  # --------------------------------------------------------------------------
+  # 4. UNESP Parkinson's Dataset (HandPD)
+  # --------------------------------------------------------------------------
+  unesp_parkinsons:
+    name: "UNESP Parkinson's Disease Handwriting Dataset (HandPD)"
+    description: >
+      Handwriting samples (circle, meander, spiral) from healthy controls
+      and PD patients, collected at UNESP, Brazil. Includes both scanned
+      drawing images (JPG) and digitized pen-signal data (TXT with metadata).
+    type: "multimodal"
+    task: "classification"
+    base_path: "datasets/Unesp Parkinsons"
+    modalities:
+      images:
+        format: "jpg"
+        subdirs:
+          healthy_circle: "HealthyCircle/Circle"
+          healthy_meander: "HealthyMeander/HealthyMeander"
+          healthy_spiral: "HealthySpiral/HealthySpiral"
+          patient_circle: "PatientCircle/Circle"
+          patient_meander: "PatientMeander/PatientMeander"
+          patient_spiral: "PatientSpiral/PatientSpiral"
+      signals:
+        format: "txt"
+        description: >
+          Pen digitizer signal data with XML-like metadata header
+          (Person ID, Age, Gender, Writing Hand, Weight, Height, Smoker)
+          followed by time-series columns (x, y, pressure, etc.).
+        subdirs:
+          healthy: "HealthySignal/Signal"
+          patient: "PatientSignal/Signal"
+    drawing_types:
+      - "circle"
+      - "meander"
+      - "spiral"
+    labels:
+      - "healthy"
+      - "patient"
+    signal_metadata_fields:
+      - "Person_ID_Number"
+      - "Age"
+      - "Gender"
+      - "Writing_Hand"
+      - "Weight"
+      - "Height"
+      - "Smoker"
+      - "Object"
+
+  # --------------------------------------------------------------------------
+  # 5. Voice Samples Dataset
+  # --------------------------------------------------------------------------
+  voice_samples:
+    name: >
+      Voice Samples for Patients with Parkinson's Disease
+      and Healthy Controls
+    description: >
+      Sustained vowel phonation (AH) recordings from healthy controls (HC)
+      and Parkinson's disease patients (PD). Includes a demographics file
+      with age and sex information.
+    type: "audio"
+    task: "classification"
+    base_path: "datasets/Voice Samples for Patients with Parkinson’s Disease and Healthy Controls"
+    audio_format: "wav"
+    categories:
+      healthy_controls:
+        path: "HC_AH/HC_AH"
+        label: "HC"
+      parkinsons_patients:
+        path: "PD_AH/PD_AH"
+        label: "PD"
+    demographics:
+      file: "Demographics_age_sex.xlsx"
+      format: "xlsx"
+    details:
+      file: "details.txt"
+    labels:
+      - "HC"
+      - "PD"
+
+  # --------------------------------------------------------------------------
+  # 6. Gait in Parkinson's Disease Dataset
+  # --------------------------------------------------------------------------
+  gait_in_parkinsons:
+    name: "Gait in Parkinson's Disease Dataset"
+    description: >
+      Vertical ground reaction force (VGRF) records of subjects walking, 
+      captured by 8 sensors under each foot, along with total force. Contains 
+      data from Parkinson's disease patients (Pt) and healthy controls (Co).
+    type: "time_series"
+    task: "classification"
+    base_path: "datasets/gait-in-parkinsons-disease-1.0.0/gait-in-parkinsons-disease-1.0.0"
+    format: "txt"
+    delimiter: "\\t"
+    header: false
+    sampling_rate_hz: 100
+    num_features: 19
+    columns:
+      time: 0
+      left_sensors: [1, 2, 3, 4, 5, 6, 7, 8]
+      right_sensors: [9, 10, 11, 12, 13, 14, 15, 16]
+      total_force_left: 17
+      total_force_right: 18
+    labels:
+      - "Co"  # Control
+      - "Pt"  # Patient
+    studies:
+      - "Ga"  # Galit Yogev et al
+      - "Ju"  # Hausdorff et al
+      - "Si"  # Silvi Frenkel-Toledo et al
+    loader_params:
+      max_length: 12000
+      apply_wpt: true
+
+# ============================================================================
+# COMMON SETTINGS
+# ============================================================================
+eda:
+  output_dir: "eda_outputs"
+  figure_dpi: 150
+  figure_format: "png"
+  random_seed: 42
+  color_palette: "viridis"
+  style: "seaborn-v0_8-whitegrid"
+
+notebooks:
+  uci_parkinsons_voice: "eda_uci_parkinsons_voice.ipynb"
+  telemonitoring_updrs: "eda_telemonitoring_updrs.ipynb"
+  kaggle_hand_drawing: "eda_kaggle_hand_drawing.ipynb"
+  unesp_parkinsons: "eda_unesp_parkinsons.ipynb"
+  voice_samples: "eda_voice_samples.ipynb"
+  gait_in_parkinsons: "eda_gait_in_parkinsons.ipynb"
